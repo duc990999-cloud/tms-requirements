@@ -1,0 +1,45 @@
+
+name: Check Traceability
+
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  issues: read
+
+jobs:
+  check-traceability:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check UC issues
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+
+            const issues = await github.paginate(
+              github.rest.issues.listForRepo,
+              { owner, repo, state: 'open' }
+            );
+
+            const ucIssues = issues.filter(issue =>
+              !issue.pull_request &&
+              issue.title.startsWith('[UC]')
+            );
+
+            for (const issue of ucIssues) {
+              const body = issue.body || '';
+
+              if (!/#\d+/.test(body)) {
+                core.warning(
+                  `UC #${issue.number} chưa có tham chiếu FEAT`
+                );
+              } else {
+                core.info(
+                  `UC #${issue.number} đã có tham chiếu`
+                );
+              }
+            }
