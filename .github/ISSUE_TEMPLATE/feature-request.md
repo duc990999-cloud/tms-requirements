@@ -1,14 +1,14 @@
-
 ---
-name: Feature Request
+name: Feature Request (FEAT)
 about: Đề xuất tính năng mới cho hệ thống TMS
-title: "[FEAT] "
-labels: feature
+title: '[FEAT] '
+labels: ['feature', 'needs-analysis']
 assignees: ''
 ---
 
 ## NEED liên quan
 - NEED ID:
+- Mô tả NEED:
 
 ## Mô tả tính năng
 Mô tả chức năng cần xây dựng.
